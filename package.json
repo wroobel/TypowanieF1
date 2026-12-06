@@ -9,7 +9,11 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:db": "bash scripts/test-db.sh"
+    "test:db": "bash scripts/test-db.sh",
+    "sync-season": "tsx --env-file-if-exists=.env scripts/sync-season.ts",
+    "fetch-results": "tsx --env-file-if-exists=.env scripts/fetch-results.ts",
+    "import-xlsx": "tsx --env-file-if-exists=.env scripts/import-xlsx.ts",
+    "standings": "tsx --env-file-if-exists=.env scripts/standings.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

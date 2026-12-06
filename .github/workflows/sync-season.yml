@@ -1,0 +1,36 @@
+# Dodanie nowego sezonu albo odświeżenie kalendarza/kierowców z API Jolpica.
+# Actions → „Dodaj / odśwież sezon” → Run workflow → wpisz rok.
+name: Dodaj / odśwież sezon
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Sezon, np. 2027'
+        required: true
+      dry_run:
+        description: 'Tylko podgląd, bez zapisu'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Synchronizuj sezon
+        run: npm run sync-season -- $YEAR ${DRY_RUN:+--dry-run}
+        env:
+          YEAR: ${{ inputs.year }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

@@ -1,0 +1,43 @@
+# Pobieranie wyników z API Jolpica do Supabase.
+# Automatycznie: co 3 godziny w soboty, niedziele i poniedziałki (cron w UTC).
+# Ręcznie: zakładka Actions → „Pobierz wyniki” → Run workflow.
+name: Pobierz wyniki
+
+on:
+  schedule:
+    - cron: '17 */3 * * 6,0,1'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Sezon (puste = bieżący rok)'
+        required: false
+      dry_run:
+        description: 'Tylko podgląd, bez zapisu'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fetch-results
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pobierz wyniki
+        run: npm run fetch-results -- $YEAR ${DRY_RUN:+--dry-run}
+        env:
+          YEAR: ${{ inputs.year }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

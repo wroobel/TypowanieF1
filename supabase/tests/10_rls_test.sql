@@ -73,6 +73,17 @@ insert into predictions (player_id, round_id, event, p1, p2, p3, origin) values
   ('10000000-0000-0000-0000-00000000000b', 2, 'gp', 'ANT', 'PIA', 'LEC', 'import'),
   ('10000000-0000-0000-0000-00000000000c', 2, 'gp', 'NOR', 'PIA', 'LEC', 'import');
 
+-- ------------------------------------------------------------- klucz serwisowy
+begin;
+select pg_temp.service();
+select pg_temp.check((select count(*) from seasons) = 1 and (select count(*) from players) = 4 and (select count(*) from predictions) = 4
+  and (select count(*) from rounds_view) = 3 and (select count(*) from drivers) = 6 and (select count(*) from teams) = 2
+  and (select count(*) from invites) = 0 and (select count(*) from results) = 0, 'klucz serwisowy czyta wszystkie tabele');
+insert into seasons (year) values (2027);
+update players set role = 'player' where display_name = 'Bea';
+select pg_temp.check(true, 'klucz serwisowy zapisuje (sezon, gracze)');
+rollback;
+
 -- ------------------------------------------------------------- widoczność typów
 begin;
 select pg_temp.login('00000000-0000-0000-0000-00000000000b');

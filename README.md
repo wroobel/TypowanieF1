@@ -48,7 +48,9 @@ Każdy skrypt ma `--dry-run` (albo w przypadku importu – działa bez zapisu, d
 ## Konfiguracja Supabase
 
 1. Załóż projekt na [supabase.com](https://supabase.com) (plan darmowy wystarczy).
-2. **Schemat i RLS:** *SQL Editor* → wklej całą zawartość [`supabase/migrations/20261206000000_schema.sql`](supabase/migrations/20261206000000_schema.sql) → *Run*.
+2. **Schemat i RLS:** *SQL Editor* → uruchom po kolei wszystkie pliki z [`supabase/migrations/`](supabase/migrations/) (wklej całą zawartość → *Run*):
+   1. [`20261206000000_schema.sql`](supabase/migrations/20261206000000_schema.sql) – tabele, funkcje, triggery, RLS,
+   2. [`20261207000000_grants.sql`](supabase/migrations/20261207000000_grants.sql) – uprawnienia (bez niego workflowy kończą się „permission denied”).
    (Alternatywnie z Supabase CLI: `supabase link` + `supabase db push`.)
 3. **Logowanie imieniem i hasłem:** *Authentication → Sign In / Providers → Email*: musi być włączone (konta mają techniczne adresy `imie@typowanie-f1.example`, na które nic nie jest wysyłane). Zalecane: wyłącz *Allow new users to sign up* – konta zakłada wyłącznie admin workflowem, więc nikt obcy nie założy sobie konta.
 4. *Authentication → URL Configuration → Site URL*: `https://wroobel.github.io/TypowanieF1/` (porządkowo; przy logowaniu hasłem nie jest używany).

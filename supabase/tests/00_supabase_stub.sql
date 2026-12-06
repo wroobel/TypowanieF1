@@ -1,4 +1,6 @@
 -- Minimalna atrapa środowiska Supabase do testów RLS na zwykłym Postgresie.
+-- Celowo BEZ domyślnych uprawnień do tabel (jak w nowych projektach Supabase):
+-- wszystkie GRANT-y muszą być w migracjach.
 -- NIE uruchamiaj w Supabase.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
@@ -13,5 +15,3 @@ create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
 grant execute on function auth.uid() to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to service_role;
-alter default privileges in schema public grant all on sequences to service_role;

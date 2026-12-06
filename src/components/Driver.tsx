@@ -27,18 +27,21 @@ export function DriverChip({
   code: string | null | undefined;
   lookup: DriverLookup;
   hit?: boolean;
-  size?: 'sm' | 'md';
+  size?: 'xs' | 'sm' | 'md';
 }) {
   if (!code) return <span className="muted">—</span>;
   const d = lookup.driver(code);
   return (
     <span
       title={d ? `${d.given_name} ${d.family_name}` : code}
-      className={`inline-flex items-center gap-1.5 rounded-md font-mono font-semibold ${size === 'sm' ? 'text-sm' : ''} ${
-        hit ? 'bg-emerald-100 px-1 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-100' : ''
-      }`}
+      className={`inline-flex items-center rounded-md font-mono font-semibold ${
+        size === 'xs' ? 'gap-0.5 text-xs' : size === 'sm' ? 'gap-1.5 text-sm' : 'gap-1.5'
+      } ${hit ? `bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-100 ${size === 'xs' ? 'px-0.5' : 'px-1'}` : ''}`}
     >
-      <span className="inline-block h-4 w-1 rounded-full" style={{ backgroundColor: lookup.color(code) }} />
+      <span
+        className={`inline-block rounded-full ${size === 'xs' ? 'h-3 w-0.5' : 'h-4 w-1'}`}
+        style={{ backgroundColor: lookup.color(code) }}
+      />
       {code}
     </span>
   );

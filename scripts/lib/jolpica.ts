@@ -97,7 +97,8 @@ export async function fetchAll<T>(
 }
 
 // API ma limit ok. 4 zapytań/s (i 500/h): zapytania idą po kolei, z odstępem.
-const MIN_INTERVAL_MS = Number(process.env.JOLPICA_INTERVAL_MS ?? 350);
+// 1 zapytanie/s z zapasem – workflow i tak pobiera tylko kilka rund naraz.
+const MIN_INTERVAL_MS = Number(process.env.JOLPICA_INTERVAL_MS ?? 1000);
 let queue: Promise<unknown> = Promise.resolve();
 let lastAt = 0;
 
@@ -116,8 +117,12 @@ async function getJson(url: string, fetchImpl: Fetch, attempt = 1): Promise<any>
   const res = await throttled(() => fetchImpl(url, { headers: { Accept: 'application/json', 'User-Agent': 'TypowanieF1/1.0' } }));
   // 403/429 = przekroczony limit zapytań; 5xx = chwilowa awaria
   if (res.status === 403 || res.status === 429 || res.status >= 500) {
-    if (attempt >= 5) throw new Error(`API ${res.status}: ${url}`);
-    await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    if (attempt >= 6) throw new Error(`API ${res.status}: ${url}`);
+    // czekamy tyle, ile każe API (Retry-After), inaczej rosnąco: 4, 8, 16, 32, 64 s
+    const retryAfter = Number(res.headers.get('retry-after'));
+    const waitMs = retryAfter > 0 ? retryAfter * 1000 + 500 : 2000 * 2 ** attempt;
+    console.log(`API ${res.status} – czekam ${Math.round(waitMs / 1000)} s i ponawiam (${attempt}/5)`);
+    await new Promise((r) => setTimeout(r, waitMs));
     return getJson(url, fetchImpl, attempt + 1);
   }
   if (!res.ok) throw new Error(`API ${res.status}: ${url}`);

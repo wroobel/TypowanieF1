@@ -40,9 +40,18 @@ async function main() {
   }
 
   let saved = 0;
+  const failed: string[] = [];
   for (const t of tasks) {
     const label = `${t.round}. ${t.name} – ${t.event === 'gp' ? 'wyścig' : 'sprint'} (${t.reason})`;
-    const results = t.event === 'gp' ? await fetchRaceResults(year, t.round) : await fetchSprintResults(year, t.round);
+    let results;
+    try {
+      results = t.event === 'gp' ? await fetchRaceResults(year, t.round) : await fetchSprintResults(year, t.round);
+    } catch (e) {
+      // błąd jednej rundy (np. limit zapytań API) nie przerywa pozostałych
+      console.log(`${label}: błąd API – ${e instanceof Error ? e.message : e}`);
+      failed.push(label);
+      continue;
+    }
     const podium = podiumFromResults(results, codeByDriverId);
     if (!podium) {
       console.log(`${label}: API nie ma jeszcze wyników`);
@@ -59,6 +68,10 @@ async function main() {
     saved++;
   }
   console.log(dryRun ? 'Tryb --dry-run: nic nie zapisano.' : `Zapisano wyników: ${saved}.`);
+  if (failed.length) {
+    console.error(`Nie udało się pobrać: ${failed.length} (uruchom ponownie później – pobrane wyniki zostają).`);
+    process.exitCode = 1;
+  }
 }
 
 main().catch((e) => {

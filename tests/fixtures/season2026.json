@@ -1,0 +1,821 @@
+{
+ "_opis": "Zanonimizowane typy i wyniki sezonu 2026 (kolejnosc blokow z arkusza). Gracze gracz1..gracz3.",
+ "players": [
+  "gracz1",
+  "gracz2",
+  "gracz3"
+ ],
+ "rounds": [
+  {
+   "id": 1,
+   "round": 1
+  },
+  {
+   "id": 2,
+   "round": 2
+  },
+  {
+   "id": 3,
+   "round": 3,
+   "gpResult": [
+    "ANT",
+    "PIA",
+    "LEC"
+   ]
+  },
+  {
+   "id": 4,
+   "round": 4,
+   "gpResult": [
+    "ANT",
+    "HAM",
+    "VER"
+   ]
+  },
+  {
+   "id": 5,
+   "round": 5
+  },
+  {
+   "id": 6,
+   "round": 6
+  },
+  {
+   "id": 7,
+   "round": 7
+  },
+  {
+   "id": 8,
+   "round": 8,
+   "gpResult": [
+    "RUS",
+    "VER",
+    "ANT"
+   ]
+  },
+  {
+   "id": 9,
+   "round": 9,
+   "gpResult": [
+    "LEC",
+    "RUS",
+    "HAM"
+   ],
+   "sprintResult": [
+    "ANT",
+    null,
+    null
+   ]
+  },
+  {
+   "id": 10,
+   "round": 10,
+   "gpResult": [
+    "ANT",
+    "LEC",
+    "VER"
+   ]
+  },
+  {
+   "id": 11,
+   "round": 11,
+   "gpResult": [
+    "NOR",
+    "VER",
+    "ANT"
+   ]
+  },
+  {
+   "id": 12,
+   "round": 12,
+   "gpResult": [
+    "NOR",
+    "ANT",
+    "RUS"
+   ],
+   "sprintResult": [
+    "RUS",
+    null,
+    null
+   ]
+  },
+  {
+   "id": 13,
+   "round": 13,
+   "gpResult": [
+    "ANT",
+    "RUS",
+    "VER"
+   ]
+  },
+  {
+   "id": 14,
+   "round": 14,
+   "gpResult": [
+    "ANT",
+    "VER",
+    "NOR"
+   ]
+  },
+  {
+   "id": 15,
+   "round": 15,
+   "gpResult": [
+    "RUS",
+    "VER",
+    "HAD"
+   ]
+  },
+  {
+   "id": 16,
+   "round": 16,
+   "gpResult": [
+    "VER",
+    "ANT",
+    "HAM"
+   ]
+  },
+  {
+   "id": 17,
+   "round": 17,
+   "gpResult": [
+    "VER",
+    "LEC",
+    "ANT"
+   ],
+   "sprintResult": [
+    "VER",
+    null,
+    null
+   ]
+  },
+  {
+   "id": 18,
+   "round": 18,
+   "gpResult": [
+    "ANT",
+    "LEC",
+    "VER"
+   ]
+  },
+  {
+   "id": 19,
+   "round": 19,
+   "gpResult": [
+    "VER",
+    "HAM",
+    "ANT"
+   ]
+  },
+  {
+   "id": 20,
+   "round": 20,
+   "gpResult": [
+    "NOR",
+    "VER",
+    "HAD"
+   ]
+  },
+  {
+   "id": 21,
+   "round": 21,
+   "gpResult": [
+    "VER",
+    "NOR",
+    "PIA"
+   ]
+  },
+  {
+   "id": 22,
+   "round": 22,
+   "gpResult": [
+    "ANT",
+    "RUS",
+    "PIA"
+   ]
+  },
+  {
+   "id": 23,
+   "round": 23,
+   "gpResult": [
+    "VER",
+    "PIA",
+    "ANT"
+   ]
+  }
+ ],
+ "predictions": [
+  {
+   "playerId": "gracz1",
+   "roundId": 3,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "PIA",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 3,
+   "event": "gp",
+   "picks": [
+    "PIA",
+    "RUS",
+    "HAD"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 3,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "RUS",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 4,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "VER",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 4,
+   "event": "gp",
+   "picks": [
+    "LEC",
+    "VER",
+    "PIA"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 4,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "VER",
+    "PIA"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 8,
+   "event": "gp",
+   "picks": [
+    "LEC",
+    "ANT",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 8,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "LEC",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 8,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "HAM",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 9,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "HAM",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 9,
+   "event": "sprint",
+   "picks": [
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 9,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "LEC",
+    "HAD"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 9,
+   "event": "sprint",
+   "picks": [
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 9,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "HAM",
+    "RUS"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 9,
+   "event": "sprint",
+   "picks": [
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 10,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "RUS",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 10,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "VER",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 10,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "VER",
+    "RUS"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 11,
+   "event": "gp",
+   "picks": [
+    "PIA",
+    "LEC",
+    "RUS"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 11,
+   "event": "gp",
+   "picks": [
+    "LEC",
+    "ANT",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 11,
+   "event": "gp",
+   "picks": [
+    "PIA",
+    "VER",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 12,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "RUS",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 12,
+   "event": "sprint",
+   "picks": [
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 12,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "HAM",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 12,
+   "event": "sprint",
+   "picks": [
+    "RUS"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 12,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "NOR",
+    "PIA"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 12,
+   "event": "sprint",
+   "picks": [
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 13,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "HAM",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 13,
+   "event": "gp",
+   "picks": [
+    "LEC",
+    "VER",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 13,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "PIA",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 14,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "HAM",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 14,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "LEC",
+    "LAW"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 14,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "NOR",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 15,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "PIA",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 15,
+   "event": "gp",
+   "picks": [
+    "LEC",
+    "HAD",
+    "PIA"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 15,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "PIA",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 16,
+   "event": "gp",
+   "picks": [
+    "HAM",
+    "VER",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 16,
+   "event": "gp",
+   "picks": [
+    "HAD",
+    "HAM",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 16,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "ANT",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 17,
+   "event": "gp",
+   "picks": [
+    "HAM",
+    "ANT",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 17,
+   "event": "sprint",
+   "picks": [
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 17,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "RUS",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 17,
+   "event": "sprint",
+   "picks": [
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 17,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "ANT",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 17,
+   "event": "sprint",
+   "picks": [
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 18,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "ANT",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 18,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "HAD",
+    "HAM"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 18,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "ANT",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 19,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "HAM",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 19,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "RUS",
+    "HAD"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 19,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "HAM",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 20,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "HAM",
+    "ALO"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 20,
+   "event": "gp",
+   "picks": [
+    "HAD",
+    "RUS",
+    "LEC"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 20,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "NOR",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 21,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "RUS",
+    "HAD"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 21,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "RUS",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 21,
+   "event": "gp",
+   "picks": [
+    "VER",
+    "ANT",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 22,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "ANT",
+    "VER"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 22,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "ANT",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 22,
+   "event": "gp",
+   "picks": [
+    "ANT",
+    "NOR",
+    "PIA"
+   ]
+  },
+  {
+   "playerId": "gracz1",
+   "roundId": 23,
+   "event": "gp",
+   "picks": [
+    "RUS",
+    "HAD",
+    "NOR"
+   ]
+  },
+  {
+   "playerId": "gracz2",
+   "roundId": 23,
+   "event": "gp",
+   "picks": [
+    "HAD",
+    "VER",
+    "ANT"
+   ]
+  },
+  {
+   "playerId": "gracz3",
+   "roundId": 23,
+   "event": "gp",
+   "picks": [
+    null,
+    null,
+    null
+   ]
+  }
+ ]
+}

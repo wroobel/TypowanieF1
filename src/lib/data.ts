@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DEFAULT_SCORING } from '../scoring';
 import { supabase } from './supabase';
-import type { Driver, EventKind, Invite, Player, Prediction, Result, Round, Season, Team } from './types';
+import type { Driver, EventKind, Player, Prediction, Result, Round, Season, Team } from './types';
 
 function ok<T>(res: { data: T | null; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
@@ -73,13 +73,6 @@ export function usePredictionStatus(roundId: number | undefined) {
   });
 }
 
-export function useInvites(enabled: boolean) {
-  return useQuery({
-    queryKey: ['invites'],
-    enabled,
-    queryFn: async () => ok(await supabase.from('invites').select('*').order('created_at', { ascending: false })) as Invite[],
-  });
-}
 
 /* ------------------------------------------------------------ zapis */
 
@@ -167,23 +160,6 @@ export function useSavePlayer() {
       p.id
         ? ok(await supabase.from('players').update(p).eq('id', p.id))
         : ok(await supabase.from('players').insert({ display_name: p.display_name, role: p.role ?? 'player' })),
-    onSuccess: invalidate,
-  });
-}
-
-export function useCreateInvite() {
-  const invalidate = useInvalidate();
-  return useMutation({
-    mutationFn: async (playerId: string | null) =>
-      ok(await supabase.from('invites').insert({ player_id: playerId }).select('*').single()) as Invite,
-    onSuccess: invalidate,
-  });
-}
-
-export function useDeleteInvite() {
-  const invalidate = useInvalidate();
-  return useMutation({
-    mutationFn: async (code: string) => ok(await supabase.from('invites').delete().eq('code', code)),
     onSuccess: invalidate,
   });
 }

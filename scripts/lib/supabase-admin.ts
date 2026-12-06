@@ -13,7 +13,6 @@ export function adminClient(): SupabaseClient {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-type Res<T> = { data: T | null; error: { message: string } | null };
 
 /** Wynik zapytania albo wyjątek z opisem. */
 export function must<T>(res: { data: T; error: { message: string } | null }, what: string): NonNullable<T> {
@@ -22,7 +21,7 @@ export function must<T>(res: { data: T; error: { message: string } | null }, wha
 }
 
 /** Jak must, ale brak wiersza (maybeSingle) to null, nie błąd. */
-export function mustMaybe<T>(res: Res<T>, what: string): T | null {
+export function mustMaybe<T>(res: { data: T; error: { message: string } | null }, what: string): T {
   if (res.error) throw new Error(`${what}: ${res.error.message}`);
   return res.data;
 }

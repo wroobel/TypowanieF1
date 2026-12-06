@@ -1,0 +1,39 @@
+# Zakładanie kont graczy (logowanie imieniem i hasłem).
+# Hasło startowe jest w sekrecie PLAYERS_PASSWORD – nie w repozytorium ani w logach.
+# Actions → „Utwórz konta graczy” → Run workflow → np. "Ala,Bartek,Paweł:admin".
+name: Utwórz konta graczy
+
+on:
+  workflow_dispatch:
+    inputs:
+      players:
+        description: 'Gracze oddzieleni przecinkami; „:admin” nadaje rolę admina'
+        required: true
+        default: 'Ala,Bartek,Paweł:admin'
+      reset_password:
+        description: 'Ustaw hasło z sekretu także dla istniejących kont'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Utwórz konta
+        run: npm run create-users -- "$PLAYERS" ${RESET:+--reset-password}
+        env:
+          PLAYERS: ${{ inputs.players }}
+          RESET: ${{ inputs.reset_password && '1' || '' }}
+          PLAYERS_PASSWORD: ${{ secrets.PLAYERS_PASSWORD }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

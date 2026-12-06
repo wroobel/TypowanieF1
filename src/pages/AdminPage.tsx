@@ -2,11 +2,8 @@ import { useState } from 'react';
 import { PicksForm } from '../components/PicksForm';
 import { ErrorBox, Loading, Section } from '../components/ui';
 import {
-  useCreateInvite,
-  useDeleteInvite,
   useDeletePrediction,
   useDeleteResult,
-  useInvites,
   useSavePlayer,
   useSavePrediction,
   useSaveResult,
@@ -18,7 +15,6 @@ import {
 } from '../lib/data';
 import { findResult, isOpen } from '../lib/rounds';
 import { useSeason } from '../lib/season';
-import { appUrl } from '../lib/supabase';
 import { formatDateTime } from '../lib/time';
 import type { EventKind, Round, Season } from '../lib/types';
 import type { ScoringConfig } from '../scoring';
@@ -214,26 +210,7 @@ function PredictionsAdmin({ data }: { data: SeasonData }) {
 
 function PlayersAdmin({ data }: { data: SeasonData }) {
   const savePlayer = useSavePlayer();
-  const invites = useInvites(true);
-  const createInvite = useCreateInvite();
-  const deleteInvite = useDeleteInvite();
   const [newName, setNewName] = useState('');
-  const [copied, setCopied] = useState<string | null>(null);
-  const link = (code: string) => `${appUrl()}#/zaproszenie/${code}`;
-  const copy = async (code: string) => {
-    const url = link(code);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Typowanie F1 – zaproszenie', url });
-        return;
-      } catch {
-        /* anulowano – kopiujemy */
-      }
-    }
-    await navigator.clipboard.writeText(url);
-    setCopied(code);
-  };
-  const activeInvites = (invites.data ?? []).filter((i) => !i.used_at && new Date(i.expires_at) > new Date());
 
   return (
     <div className="space-y-4">
@@ -243,7 +220,7 @@ function PlayersAdmin({ data }: { data: SeasonData }) {
             <li key={p.id} className="flex flex-wrap items-center gap-2 py-2">
               <span className="flex-1 font-semibold">
                 {p.display_name}
-                <span className="muted ml-2 font-normal">{p.user_id ? 'konto połączone' : 'bez konta'}</span>
+                <span className="muted ml-2 font-normal">{p.user_id ? 'ma konto' : 'bez konta'}</span>
               </span>
               <select
                 className="input w-auto"
@@ -253,11 +230,6 @@ function PlayersAdmin({ data }: { data: SeasonData }) {
                 <option value="player">gracz</option>
                 <option value="admin">admin</option>
               </select>
-              {!p.user_id && (
-                <button className="btn-secondary" onClick={() => createInvite.mutate(p.id, { onSuccess: (i) => copy(i.code) })}>
-                  Zaproś
-                </button>
-              )}
             </li>
           ))}
         </ul>
@@ -271,33 +243,20 @@ function PlayersAdmin({ data }: { data: SeasonData }) {
           <input className="input" placeholder="Imię nowego gracza" value={newName} onChange={(e) => setNewName(e.target.value)} />
           <button className="btn-secondary">Dodaj</button>
         </form>
+        <p className="muted">Gracz bez konta może mieć typy wpisywane przez admina. Żeby mógł logować się sam, załóż mu konto (niżej).</p>
         <ErrorBox error={savePlayer.error} />
       </Section>
 
-      <Section title="Zaproszenia">
-        <p className="muted">
-          „Zaproś” przy graczu bez konta tworzy link do jego profilu (z historią typów). Zaproszenie ogólne – nowy gracz poda imię sam. Link
-          jest jednorazowy i ważny 14 dni.
+      <Section title="Konta i hasła">
+        <p className="text-sm">
+          Logowanie: imię + hasło. Konto zakłada workflow <b>Utwórz konta graczy</b>: otwórz go, kliknij <b>Run workflow</b>, wpisz imiona
+          oddzielone przecinkami (np. <code>Ala,Bartek,Paweł:admin</code>) i uruchom. Hasło startowe pochodzi z sekretu{' '}
+          <code>PLAYERS_PASSWORD</code>. Zaznacz „reset password”, żeby przywrócić hasło startowe komuś, kto je zapomniał.
         </p>
-        <button className="btn-primary w-full" onClick={() => createInvite.mutate(null, { onSuccess: (i) => copy(i.code) })}>
-          Nowe zaproszenie ogólne
-        </button>
-        <ul className="space-y-2">
-          {activeInvites.map((i) => (
-            <li key={i.code} className="flex items-center gap-2 text-sm">
-              <span className="flex-1 truncate">
-                {data.players.find((p) => p.id === i.player_id)?.display_name ?? 'ogólne'} · do {formatDateTime(i.expires_at)}
-              </span>
-              <button className="btn-secondary" onClick={() => copy(i.code)}>
-                {copied === i.code ? 'Skopiowano' : 'Kopiuj link'}
-              </button>
-              <button className="btn-secondary" onClick={() => deleteInvite.mutate(i.code)} aria-label="Usuń zaproszenie">
-                ✕
-              </button>
-            </li>
-          ))}
-        </ul>
-        <ErrorBox error={createInvite.error ?? invites.error} />
+        <p className="muted">Każdy gracz może zmienić swoje hasło w aplikacji (link „hasło” w nagłówku).</p>
+        <a className="btn-secondary w-full" href={workflowUrl('create-users.yml')} target="_blank" rel="noreferrer">
+          Otwórz workflow „Utwórz konta graczy” ↗
+        </a>
       </Section>
     </div>
   );

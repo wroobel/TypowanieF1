@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { HashRouter, Navigate, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { HashRouter, Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { Loading } from './components/ui';
-import { pendingInvite, useAuth } from './lib/auth';
+import { useAuth } from './lib/auth';
 import { useSeason } from './lib/season';
 import { supabaseConfigured } from './lib/supabase';
-import { InvitePage } from './pages/InvitePage';
 import { LoginPage } from './pages/LoginPage';
+import { PasswordPage } from './pages/PasswordPage';
 import { RoundPage } from './pages/RoundPage';
 import { RoundsPage } from './pages/RoundsPage';
 
@@ -17,31 +17,13 @@ const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default:
 export default function App() {
   return (
     <HashRouter>
-      <Routes>
-        <Route path="/zaproszenie/:code" element={<InviteRoute />} />
-        <Route path="*" element={<Protected />} />
-      </Routes>
+      <Protected />
     </HashRouter>
   );
 }
 
-function InviteRoute() {
-  const { code } = useParams();
-  const { loading } = useAuth();
-  if (loading) return <Loading />;
-  return <InvitePage code={code!} />;
-}
-
 function Protected() {
   const { session, loading, me, meLoading } = useAuth();
-  const navigate = useNavigate();
-  const invite = pendingInvite();
-
-  // Po zalogowaniu z linku w mailu wracamy na stronę główną – dokończ przyjmowanie zaproszenia.
-  useEffect(() => {
-    if (session && !meLoading && !me && invite) navigate(`/zaproszenie/${invite}`, { replace: true });
-  }, [session, me, meLoading, invite, navigate]);
-
   if (!supabaseConfigured) {
     return <p className="card m-4">Brak konfiguracji Supabase (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY).</p>;
   }
@@ -58,7 +40,7 @@ function NoAccess() {
       <div className="card space-y-2">
         <h1 className="text-xl font-bold">Brak dostępu do ligi</h1>
         <p className="muted">
-          Jesteś zalogowany jako {session?.user.email}, ale to konto nie należy jeszcze do ligi. Poproś admina o link z zaproszeniem.
+          To konto ({session?.user.email}) nie jest połączone z żadnym graczem. Poproś admina o sprawdzenie konta.
         </p>
         <button className="btn-secondary w-full" onClick={signOut}>
           Wyloguj
@@ -92,6 +74,9 @@ function Shell() {
         </select>
         <div className="ml-auto text-right text-sm">
           <div className="font-semibold">{me?.display_name}</div>
+          <Link className="text-zinc-500 underline" to="/haslo">
+            hasło
+          </Link>{' '}
           <button className="text-zinc-500 underline" onClick={signOut}>
             wyloguj
           </button>
@@ -104,6 +89,7 @@ function Shell() {
           <Route path="/" element={<RoundsPage />} />
           <Route path="/runda/:id" element={<RoundPage year={year} />} />
           <Route path="/ranking" element={<RankingPage />} />
+          <Route path="/haslo" element={<PasswordPage />} />
           {isAdmin && <Route path="/admin" element={<AdminPage />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

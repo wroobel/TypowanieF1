@@ -41,6 +41,7 @@ Przydatne komendy:
 | `npm run fetch-results -- 2026` | wyniki zakończonych rund z API → Supabase |
 | `npm run import-xlsx -- <plik.xlsx>` | raport importu historii z arkusza (z `--commit` zapis) |
 | `npm run standings -- 2026` | ranking policzony z danych w bazie |
+| `npm run create-users -- "Ala,Bartek,Paweł:admin"` | konta graczy (hasło z `PLAYERS_PASSWORD`) |
 
 Każdy skrypt ma `--dry-run` (albo w przypadku importu – działa bez zapisu, dopóki nie dodasz `--commit`).
 
@@ -49,34 +50,26 @@ Każdy skrypt ma `--dry-run` (albo w przypadku importu – działa bez zapisu, d
 1. Załóż projekt na [supabase.com](https://supabase.com) (plan darmowy wystarczy).
 2. **Schemat i RLS:** *SQL Editor* → wklej całą zawartość [`supabase/migrations/20261206000000_schema.sql`](supabase/migrations/20261206000000_schema.sql) → *Run*.
    (Alternatywnie z Supabase CLI: `supabase link` + `supabase db push`.)
-3. **Logowanie:** *Authentication → Sign In / Providers → Email*: włączone, „Confirm email” może zostać włączone.
-4. **Adres przekierowania:** *Authentication → URL Configuration*:
-   - *Site URL*: `https://wroobel.github.io/TypowanieF1/`
-   - *Redirect URLs*: `https://wroobel.github.io/TypowanieF1/` oraz do pracy lokalnej `http://localhost:5173/TypowanieF1/`
-5. **Kod w mailu** (zalecane na telefony – gdy link otworzy się w innej przeglądarce): *Authentication → Emails → Magic Link* – dodaj do treści np.:
-   ```html
-   <p><a href="{{ .ConfirmationURL }}">Zaloguj się do Typowania F1</a></p>
-   <p>albo wpisz kod: <b>{{ .Token }}</b></p>
-   ```
-   To samo warto dodać w szablonie *Confirm signup* (pierwsze logowanie nowego adresu).
+3. **Logowanie imieniem i hasłem:** *Authentication → Sign In / Providers → Email*: musi być włączone (konta mają techniczne adresy `imie@typowanie-f1.example`, na które nic nie jest wysyłane). Zalecane: wyłącz *Allow new users to sign up* – konta zakłada wyłącznie admin workflowem, więc nikt obcy nie założy sobie konta.
+4. *Authentication → URL Configuration → Site URL*: `https://wroobel.github.io/TypowanieF1/` (porządkowo; przy logowaniu hasłem nie jest używany).
+5. Hasło minimalne: domyślnie 6 znaków (*Authentication → Sign In / Providers → Email → Minimum password length*).
 6. **Klucze:** *Project Settings → API*:
    - `Project URL` i klucz `anon` (publiczny) → frontend,
    - klucz `service_role` (tajny!) → tylko lokalny `.env` do importu i GitHub Secrets.
 
 > Darmowy projekt Supabase jest usypiany po tygodniu bez aktywności. Workflow pobierający wyniki co weekend odczytuje bazę, więc w sezonie to nie występuje; po przerwie zimowej projekt trzeba czasem wybudzić w panelu Supabase.
 
-### Pierwszy admin
+### Konta graczy (logowanie imieniem i hasłem)
 
-Po imporcie historii w bazie są gracze z arkusza (bez kont). Zaloguj się w aplikacji swoim e-mailem (zobaczysz „Brak dostępu do ligi”), a potem w *SQL Editor*:
+Konta zakłada workflow **Utwórz konta graczy** (*Actions → Utwórz konta graczy → Run workflow*). W polu wpisz graczy oddzielonych przecinkami, `:admin` nadaje rolę admina:
 
-```sql
-update public.players
-set user_id = (select id from auth.users where email = 'twoj@email'),
-    role = 'admin'
-where display_name = 'TwojeImię';
+```
+Ala,Bartek,Paweł:admin
 ```
 
-Dalej wszystko robisz w aplikacji: *Admin → Gracze → Zaproś* przy graczu tworzy link, który łączy jego konto z profilem i historią typów.
+Hasło startowe pochodzi z sekretu `PLAYERS_PASSWORD` (nie ma go w repozytorium ani w logach). Gracz o tym imieniu, który już istnieje w bazie (np. z importu arkusza), zostaje połączony z kontem razem z historią typów. Ponowne uruchomienie jest bezpieczne; opcja *reset password* przywraca hasło startowe (np. gdy ktoś zapomniał swojego). Każdy może zmienić hasło w aplikacji (link „hasło” w nagłówku).
+
+Lokalnie: `PLAYERS_PASSWORD=… npm run create-users -- "Ala,Bartek,Paweł:admin"`.
 
 ## GitHub: sekrety, zmienne i Pages
 
@@ -86,7 +79,8 @@ Dalej wszystko robisz w aplikacji: *Admin → Gracze → Zaproś* przy graczu tw
 |---|---|---|
 | Variable | `SUPABASE_URL` | Project URL z Supabase |
 | Variable | `SUPABASE_ANON_KEY` | klucz `anon` (publiczny, trafia do frontendu) |
-| **Secret** | `SUPABASE_SERVICE_ROLE_KEY` | klucz `service_role` – używany wyłącznie w workflow pobierania wyników i synchronizacji sezonu |
+| **Secret** | `SUPABASE_SERVICE_ROLE_KEY` | klucz `sb_secret_…` (dawniej `service_role`) – tylko w workflow (wyniki, sezon, konta) |
+| **Secret** | `PLAYERS_PASSWORD` | hasło startowe dla kont graczy (min. 6 znaków) |
 
 Z wiersza poleceń (GitHub CLI):
 
@@ -102,6 +96,10 @@ gh variable set SUPABASE_ANON_KEY --repo wroobel/TypowanieF1 --body "twoj-klucz-
 gh secret set SUPABASE_SERVICE_ROLE_KEY --repo wroobel/TypowanieF1
 ```
 
+```bash
+gh secret set PLAYERS_PASSWORD --repo wroobel/TypowanieF1
+```
+
 **GitHub Pages:** *Settings → Pages → Build and deployment → Source: GitHub Actions*. Albo:
 
 ```bash
@@ -110,7 +108,7 @@ gh api -X POST repos/wroobel/TypowanieF1/pages -f build_type=workflow
 
 Wdrożenie (`.github/workflows/deploy.yml`) uruchamia się przy każdym pushu na `main`: testy jednostkowe → kontrola typów → testy RLS na Postgresie → build → publikacja. Gdy testy nie przejdą, nic nie jest publikowane. Ręcznie: *Actions → Testy i wdrożenie → Run workflow*.
 
-Routing używa HashRoutera (`…/TypowanieF1/#/runda/12`), więc odświeżenie i bezpośredni link do podstrony działają na GitHub Pages bez konfiguracji serwera. Logowanie używa przepływu PKCE (`?code=…` przed `#`), więc nie koliduje z trasami.
+Routing używa HashRoutera (`…/TypowanieF1/#/runda/12`), więc odświeżenie i bezpośredni link do podstrony działają na GitHub Pages bez konfiguracji serwera.
 
 ## Pierwsze uruchomienie: sezon 2026 i import historii
 
@@ -128,7 +126,8 @@ Routing używa HashRoutera (`…/TypowanieF1/#/runda/12`), więc odświeżenie i
    npm run import-xlsx -- data/import/Typowanie_F1.xlsx --commit
    ```
    Opcja `--sheet-results 4` zapisuje wynik z arkusza dla wskazanych rund jako korektę ręczną (gdy arkusz różni się od oficjalnej klasyfikacji, a liga chce zachować wynik z arkusza).
-4. **Kontrola:**
+4. **Konta graczy:** workflow *Utwórz konta graczy* (patrz wyżej).
+5. **Kontrola:**
    ```bash
    npm run standings -- 2026 --expect "Paweł=64,Ala=42,Bartek=35"
    ```
@@ -173,17 +172,17 @@ W przeciwnym razie po kierowcach: typ P1 = zwycięzca **+2**, każdy inny wytypo
 ```
 src/scoring/          punktacja (czysta) + testy, w tym test zbiorczy sezonu 2026
 src/lib/              Supabase, dane (TanStack Query), logowanie, czas, statusy rund
-src/pages/            ekrany: logowanie, zaproszenie, rundy, runda, ranking, admin
+src/pages/            ekrany: logowanie, rundy, runda, ranking, admin, zmiana hasła
 src/components/       wybór kierowców, chipy kierowców, elementy UI
 supabase/migrations/  schemat, funkcje, triggery, RLS
 supabase/tests/       testy RLS (atrapa środowiska Supabase dla zwykłego Postgresa)
-scripts/              sync-season, fetch-results, import-xlsx, standings (+ testy w scripts/lib)
+scripts/              sync-season, fetch-results, import-xlsx, standings, create-users (+ testy)
 tests/fixtures/       zanonimizowane dane 2026 i odpowiedzi API do testów
-.github/workflows/    deploy, fetch-results, sync-season
+.github/workflows/    deploy, fetch-results, sync-season, create-users
 ```
 
 Bezpieczeństwo: do frontendu trafiają tylko URL Supabase i klucz `anon`. RLS gwarantuje, że:
 - dane widzą tylko członkowie ligi (zalogowany spoza ligi nie widzi nic),
 - gracz widzi cudze typy dopiero po zamknięciu typowania, a swoje może zmieniać tylko przed nim,
 - admin widzi wszystkie typy i może je wpisywać za graczy w dowolnym momencie,
-- wyniki, gracze, zaproszenia i ustawienia sezonu zmienia tylko admin.
+- wyniki, gracze i ustawienia sezonu zmienia tylko admin; konta zakłada tylko workflow z kluczem serwisowym.

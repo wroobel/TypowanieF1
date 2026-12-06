@@ -8,13 +8,9 @@ export const supabaseConfigured = Boolean(url && anonKey);
 // Klucz anon jest publiczny z założenia – dostęp do danych ogranicza RLS w bazie.
 export const supabase = createClient(url ?? 'http://localhost:54321', anonKey ?? 'brak-klucza', {
   auth: {
-    // PKCE: kod logowania wraca w ?code=…, więc nie koliduje z HashRouterem (#/…).
-    flowType: 'pkce',
-    detectSessionInUrl: true,
+    // logowanie hasłem – sesja nie przychodzi w adresie URL
+    detectSessionInUrl: false,
     persistSession: true,
     autoRefreshToken: true,
   },
 });
-
-/** Adres, na który wraca link z maila (strona główna aplikacji). */
-export const appUrl = () => `${window.location.origin}${import.meta.env.BASE_URL}`;

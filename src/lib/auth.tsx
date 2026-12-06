@@ -25,10 +25,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setLoading(false);
-      // Po powrocie z linku w mailu usuwamy ?code=… z adresu (hash z trasą zostaje).
-      if (window.location.search.includes('code=')) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
-      }
     });
     const { data } = supabase.auth.onAuthStateChange((_event, s) => {
       setSession(s);
@@ -67,9 +63,3 @@ export function useAuth() {
   if (!ctx) throw new Error('useAuth poza AuthProvider');
   return ctx;
 }
-
-/* Kod zaproszenia przechowujemy na czas logowania (link z maila wraca na stronę główną). */
-const INVITE_KEY = 'typowanie-f1-invite';
-export const rememberInvite = (code: string) => localStorage.setItem(INVITE_KEY, code);
-export const pendingInvite = () => localStorage.getItem(INVITE_KEY);
-export const clearInvite = () => localStorage.removeItem(INVITE_KEY);
